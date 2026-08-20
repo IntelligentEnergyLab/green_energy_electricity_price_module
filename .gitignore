@@ -18,3 +18,4 @@
 **/.test_tmp_*/
 **/.verify_venv/
 **/vite-temp/
+**/.git-archive/

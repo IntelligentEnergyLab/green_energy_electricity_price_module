@@ -1,0 +1,10 @@
+country,country_long,name,gppd_idnr,capacity_mw,latitude,longitude,primary_fuel,source,url
+CHN,China,Aksai A,WKS0070352,20.0,38.9690,94.4210,Solar,Wiki-Solar,https://www.wiki-solar.org
+CHN,China,Aksu 1,WKS0065982,40.0,41.0480,80.1230,Solar,Wiki-Solar,https://www.wiki-solar.org
+CHN,China,Aksu A,WKS0065981,40.0,41.0450,80.1060,Solar,Wiki-Solar,https://www.wiki-solar.org
+CHN,China,Abag Banner Huiteng Liang Phase 1,WRI1072152,49.0,43.3500,115.9000,Wind,UNFCCC CDM Registry,https://cdm.unfccc.int/Projects/redirector?ref=6344
+CHN,China,Anhui Laian Baoshan Wind,WRI1071797,49.0,,,Wind,UNFCCC CDM Registry,https://cdm.unfccc.int/
+CHN,China,Anhui Laian Longtougang Wind,WRI1071802,49.0,,,Wind,UNFCCC CDM Registry,https://cdm.unfccc.int/
+CHN,China,Aba Minjiang River Jiangseba,WRI1072501,128.0,31.4837,103.6032,Hydro,UNFCCC CDM Registry,https://cdm.unfccc.int/Projects/redirector?ref=7383
+CHN,China,Ahai,WRI1000457,4750.0,27.3488,100.5061,Hydro,Wilson Center,https://www.wilsoncenter.org/publication/interactive-mapping-chinas-dam-rush
+CHN,China,Alashan,WRI1071447,9.0,,,Hydro,UNFCCC CDM Registry,https://cdm.unfccc.int/

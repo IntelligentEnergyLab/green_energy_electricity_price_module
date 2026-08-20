@@ -1,0 +1,141 @@
+{
+  "projects": [
+    {
+      "id": "PRJ-WIND-01",
+      "name": "内蒙古辉腾梁风电一期",
+      "energyType": "WIND",
+      "province": "内蒙古",
+      "capacityMw": 49,
+      "source": "WRI 开放项目档案"
+    },
+    {
+      "id": "PRJ-SOLAR-02",
+      "name": "新疆阿克苏光伏项目",
+      "energyType": "SOLAR",
+      "province": "新疆",
+      "capacityMw": 40,
+      "source": "WRI 开放项目档案"
+    },
+    {
+      "id": "PRJ-HYDRO-01",
+      "name": "四川岷江水电项目",
+      "energyType": "HYDRO",
+      "province": "四川",
+      "capacityMw": 128,
+      "source": "WRI 开放项目档案"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "SIM-GEC-2026-0001",
+      "projectId": "PRJ-WIND-01",
+      "owner": "综合能源服务商",
+      "quantity": 12000,
+      "available": 11500,
+      "status": "HELD",
+      "validUntil": "2028-01-31"
+    },
+    {
+      "id": "SIM-GEC-2026-0002",
+      "projectId": "PRJ-SOLAR-02",
+      "owner": "综合能源服务商",
+      "quantity": 8000,
+      "available": 7420,
+      "status": "HELD",
+      "validUntil": "2028-02-29"
+    },
+    {
+      "id": "SIM-GEC-2026-0003",
+      "projectId": "PRJ-HYDRO-01",
+      "owner": "综合能源服务商",
+      "quantity": 7200,
+      "available": 7200,
+      "status": "HELD",
+      "validUntil": "2028-03-31"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "GPC-2026-001",
+      "name": "华北风电年度双边合同",
+      "buyer": "数据中心",
+      "seller": "发电企业",
+      "energyMwh": 12000,
+      "delivered": 9850,
+      "price": 348,
+      "status": "EFFECTIVE"
+    },
+    {
+      "id": "GPC-2026-002",
+      "name": "西北光伏月度交易",
+      "buyer": "数据中心",
+      "seller": "综合能源服务商",
+      "energyMwh": 8000,
+      "delivered": 7240,
+      "price": 326,
+      "status": "EFFECTIVE"
+    }
+  ],
+  "retirements": [
+    {
+      "id": "RET-1787208087233",
+      "certificateId": "SIM-GEC-2026-0001",
+      "subject": "数据中心",
+      "quantity": 500,
+      "date": "2026-08-20",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "SIM-RET-001",
+      "certificateId": "SIM-GEC-2026-0002",
+      "subject": "数据中心",
+      "quantity": 580,
+      "date": "2026-07-15",
+      "status": "COMPLETED"
+    }
+  ],
+  "events": [
+    {
+      "id": "EVT-1787208083213",
+      "certificateId": "SIM-GEC-2026-0003",
+      "type": "UNFREEZE",
+      "at": "2026-08-20T06:41:23.213Z"
+    },
+    {
+      "id": "EVT-1787208080694",
+      "certificateId": "SIM-GEC-2026-0002",
+      "type": "TRANSFER",
+      "at": "2026-08-20T06:41:20.694Z"
+    },
+    {
+      "id": "EVT-1787208079597",
+      "certificateId": "SIM-GEC-2026-0001",
+      "type": "TRANSFER",
+      "at": "2026-08-20T06:41:19.597Z"
+    },
+    {
+      "id": "SIM-EVT-001",
+      "certificateId": "SIM-GEC-2026-0001",
+      "type": "ISSUE",
+      "at": "2026-02-20T09:00:00+08:00"
+    }
+  ],
+  "evidence": [],
+  "market": [
+    {
+      "month": "2025-12",
+      "issued": 211,
+      "traded": 202
+    },
+    {
+      "month": "2026-04",
+      "issued": 237,
+      "traded": 71.1
+    },
+    {
+      "month": "2026-05",
+      "issued": 358,
+      "traded": 33.88
+    }
+  ]
+}
