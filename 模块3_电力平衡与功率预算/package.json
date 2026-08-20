@@ -1,0 +1,1 @@
+{"name":"module3-power-budget-demo","private":true,"type":"module","scripts":{"test":"node --test tests/logic.test.mjs","start":"node server.mjs"}}

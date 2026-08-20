@@ -1,0 +1,8 @@
+fastapi>=0.116,<1
+uvicorn[standard]>=0.35,<1
+numpy>=2.2,<3
+scipy>=1.16,<2
+pymoo>=0.6.1,<0.7
+pytest>=8.4,<9
+httpx>=0.28,<1
+

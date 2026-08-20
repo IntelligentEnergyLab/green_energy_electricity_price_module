@@ -1,0 +1,14 @@
+**/.venv/
+**/node_modules/
+**/dist/
+**/__pycache__/
+**/.pytest_cache/
+**/data/*.sqlite3
+opsd_page.html
+.verify_venv/
+.test_tmp_*/
+template_demo/
+simbench_extract/
+simbench_complete.zip
+simbench_page.html
+opsd_*_20200615.csv

@@ -1,0 +1,35 @@
+﻿field,value
+scenario,industrial_park
+solver_status,OPTIMAL
+solver,SciPy linprog / HiGHS
+model_version,module8-highs-nsga2-v1.0.0
+total_load_mwh,9000.0
+total_grid_mwh,7800.32
+location_emission_tco2e,4077.752
+market_emission_tco2e,1367.892
+green_ratio_pct,70.84
+cfe_247_pct,32.3
+forecast_end_of_period_cost,6530929.98
+budget_burn_rate_pct,29.38
+cost_budget_remaining,4269070.02
+carbon_budget_remaining_tco2e,2232.108
+green_target_gap_pct,-0.84
+target_miss_probability_pct,0
+latest_intervention_date,2026-09-07
+selected_solution_id,SOL-002
+hard_constraint_violation,0.0
+solution_id,SOL-002
+decision_green_contract_mwh,1916.16
+decision_certificate_purchase_mwh,3191
+storage_dispatch_factor,0.984
+load_shift_factor,0.914
+solution_total_cost,6530929.98
+solution_emission_location_tco2e,4077.752
+solution_emission_market_tco2e,1367.892
+solution_emission_tco2e,1367.892
+solution_green_ratio_pct,70.84
+solution_cfe_247_score_pct,32.3
+solution_cvar,9369700.47
+constraint_violation_total,0.0
+pareto_rank,1
+optimizer,"pymoo NSGA-II (seed=42, pop=48, gen=26)"

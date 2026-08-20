@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="上海园区电力平衡与功率预算离线演示" />
+    <title>模块3｜电力平衡与功率预算</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div><p class="eyebrow">MODULE 03 · OFFLINE DEMO</p><h1>电力平衡与功率预算</h1><p>将模块1可信量测、预测包络和物理边界，转化为可解释的 15 分钟功率预算。</p></div>
+      <div class="header-tags"><span>上海园区 · 夏季典型日</span><span>96 × 15 min</span><span id="statusTag">OPTIMAL</span></div>
+    </header>
+    <main>
+      <section class="summary-grid" aria-label="关键指标">
+        <article><span>预计购电量</span><strong id="gridEnergy">—</strong><small>kWh / 日</small></article>
+        <article><span>最大购电功率</span><strong id="peakPower">—</strong><small>kW</small></article>
+        <article><span>优化后电费</span><strong id="optimizedCost">—</strong><small>元 / 日</small></article>
+        <article><span>相对基线节省</span><strong id="savings">—</strong><small>元 / 日</small></article>
+        <article><span>约束告警</span><strong id="violations">—</strong><small>项</small></article>
+      </section>
+
+      <section class="workbench">
+        <aside class="controls" aria-label="场景与约束参数">
+          <div class="panel-title"><p class="eyebrow">SCENARIO</p><h2>运行场景</h2></div>
+          <div class="scenario-buttons" role="group" aria-label="选择场景">
+            <button class="scenario active" data-scenario="baseline">基准日</button>
+            <button class="scenario" data-scenario="hot">高温高峰</button>
+            <button class="scenario" data-scenario="cloudy">低光照</button>
+            <button class="scenario" data-scenario="derated">设备降额</button>
+          </div>
+          <div class="form-grid">
+            <label>合同需量 <input id="contractLimit" type="number" min="1000" step="100" value="7200" /><em>kW</em></label>
+            <label>变压器容量 <input id="transformerCapacity" type="number" min="1000" step="100" value="7600" /><em>kW</em></label>
+            <label>BESS 初始 SOC <input id="initialSoc" type="number" min="10" max="95" step="1" value="55" /><em>%</em></label>
+            <label>BESS 能量 <input id="storageEnergy" type="number" min="100" step="100" value="6000" /><em>kWh</em></label>
+            <label>最大充/放电 <input id="storagePower" type="number" min="100" step="100" value="1800" /><em>kW</em></label>
+            <label>储能效率 <input id="storageEfficiency" type="number" min="70" max="100" step="1" value="92" /><em>%</em></label>
+          </div>
+          <button class="primary" id="solveButton">重新平衡并生成预算</button>
+          <button class="secondary" id="resetButton">恢复基准参数</button>
+          <p class="fineprint">储能功率：放电为正、充电为负。硬约束不自动放松。</p>
+        </aside>
+
+        <div class="dashboard">
+          <nav class="tabs" aria-label="工作区">
+            <button class="tab active" data-tab="dispatch">调度结果</button><button class="tab" data-tab="balance">能量平衡</button><button class="tab" data-tab="contract">数据契约</button><button class="tab" data-tab="method">方法与来源</button>
+          </nav>
+          <div class="tab-panel active" id="dispatch">
+            <div class="chart-card"><div class="chart-head"><div><h2>购电功率与合同边界</h2><p>优化前后比较；红线为合同需量</p></div><span class="legend"><i class="before"></i>基线 <i class="after"></i>优化后 <i class="limit"></i>边界</span></div><canvas id="gridChart" width="960" height="310" aria-label="购电功率曲线"></canvas></div>
+            <div class="two-col"><div class="chart-card"><div class="chart-head"><div><h2>SOC 与储能计划</h2><p>夜间低价充电、峰时受约束放电</p></div></div><canvas id="storageChart" width="470" height="270" aria-label="储能调度曲线"></canvas></div><div class="chart-card"><div class="chart-head"><div><h2>支路功率预算</h2><p>站点 → 变压器 → UPS/PDU 支路协调</p></div></div><div id="branchBudget" class="budget-list"></div></div></div>
+            <div class="result-row"><div><p class="eyebrow">SOLVER RUN</p><strong id="runId">—</strong><span id="objectiveText">—</span></div><div><p class="eyebrow">降级与约束解释</p><div id="alerts" class="alerts"></div></div></div>
+          </div>
+          <div class="tab-panel" id="balance"><div class="chart-card"><div class="chart-head"><div><h2>功率平衡与预测包络</h2><p>P05 / P50 / P95 以 P50 用于基准预算</p></div><span class="legend"><i class="it"></i>IT <i class="pv"></i>PV+风电 <i class="cooling"></i>冷却</span></div><canvas id="balanceChart" width="960" height="350" aria-label="能量平衡与预测包络"></canvas></div><div class="formula">P<sub>grid</sub> = P<sub>IT</sub> + P<sub>cooling</sub> + P<sub>aux</sub> − P<sub>PV</sub> − P<sub>wind</sub> − P<sub>storage</sub></div><div id="balanceTable" class="data-table"></div></div>
+          <div class="tab-panel" id="contract"><div class="contract-intro"><h2>模块1 → 模块3 数据契约</h2><p>模块3消费模块1的可信量测、拓扑和设备可用性；不写回或直接控制现场设备。</p></div><div id="contractTable" class="data-table"></div><div class="entity-flow"><span>ForecastEnvelope</span><b>＋</b><span>PhysicalConstraint</span><b>→</b><span>EnergyBalanceSnapshot</span><b>→</b><span>DispatchBudget</span></div></div>
+          <div class="tab-panel" id="method"><article class="method"><h2>数据、计算与边界</h2><div id="methodContent"></div><p class="download"><a href="./研究报告.md" target="_blank">阅读完整研究报告（Markdown）</a></p></article></div>
+        </div>
+      </section>
+    </main>
+    <footer>演示用途：公开数据驱动的可复现仿真，不构成真实交易、结算或设备控制指令。</footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

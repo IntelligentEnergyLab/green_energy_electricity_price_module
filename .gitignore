@@ -1,0 +1,20 @@
+# Deliberately excluded from this repository
+/ppt/
+/.vite/
+
+# Local environments and generated dependencies
+**/.venv/
+**/venv/
+**/node_modules/
+**/dist/
+**/.next/
+**/.vinext/
+**/.wrangler/
+**/coverage/
+**/__pycache__/
+**/*.pyc
+**/*.log
+**/*.sqlite3
+**/.test_tmp_*/
+**/.verify_venv/
+**/vite-temp/

@@ -1,0 +1,35 @@
+﻿field,value
+scenario,shanghai_datacenter
+solver_status,OPTIMAL
+solver,SciPy linprog / HiGHS
+model_version,module8-highs-nsga2-v1.0.0
+total_load_mwh,5616.0
+total_grid_mwh,4620.66
+location_emission_tco2e,2611.392
+market_emission_tco2e,933.959
+green_ratio_pct,70.62
+cfe_247_pct,35.0
+forecast_end_of_period_cost,3884237.99
+budget_burn_rate_pct,27.72
+cost_budget_remaining,2915762.01
+carbon_budget_remaining_tco2e,1266.041
+green_target_gap_pct,-0.62
+target_miss_probability_pct,0
+latest_intervention_date,2026-09-07
+selected_solution_id,SOL-002
+hard_constraint_violation,0.0
+solution_id,SOL-002
+decision_green_contract_mwh,1123.89
+decision_certificate_purchase_mwh,1800
+storage_dispatch_factor,0.993
+load_shift_factor,0.991
+solution_total_cost,3884237.99
+solution_emission_location_tco2e,2611.392
+solution_emission_market_tco2e,933.959
+solution_emission_tco2e,933.959
+solution_green_ratio_pct,70.62
+solution_cfe_247_score_pct,35.0
+solution_cvar,5563547.38
+constraint_violation_total,0.0
+pareto_rank,1
+optimizer,"pymoo NSGA-II (seed=42, pop=48, gen=26)"

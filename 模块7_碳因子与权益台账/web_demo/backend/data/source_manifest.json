@@ -1,0 +1,47 @@
+[
+  {
+    "name": "2023年电力二氧化碳排放因子",
+    "publisher": "生态环境部、国家统计局",
+    "kind": "官方公开数据",
+    "access": "公告附件PDF直接下载；将全国、区域、省级及扣除市场化非化石电量因子整理为版本化记录。",
+    "license_note": "政府公开信息；保留原链接、文号、发布日期，不改变数值。",
+    "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202512/t20251231_1139517.html",
+    "accessed_at": "2026-08-20"
+  },
+  {
+    "name": "2024年全国电力碳足迹因子",
+    "publisher": "生态环境部、国家统计局、国家能源局",
+    "kind": "官方公开数据",
+    "access": "公告附件PDF直接下载；仅作为产品碳足迹参考，不用于默认范围二清单。",
+    "license_note": "政府公开信息；保留来源和口径。",
+    "url": "https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202510/t20251024_1130734.html",
+    "accessed_at": "2026-08-20"
+  },
+  {
+    "name": "可再生能源绿色电力证书管理实施细则（试行）",
+    "publisher": "国家能源局",
+    "kind": "现行政策",
+    "access": "国家能源局官网公开正文。",
+    "license_note": "政策引用；Demo仅实现校验逻辑，不连接国家绿证系统。",
+    "url": "https://www.nea.gov.cn/20260107/9a905f263a8b4aa4a06e1a96855cc8eb/c.html",
+    "accessed_at": "2026-08-20"
+  },
+  {
+    "name": "GHG Protocol Scope 2 Guidance",
+    "publisher": "GHG Protocol",
+    "kind": "国际方法指南",
+    "access": "官网下载公开PDF。",
+    "license_note": "仅依据方法进行独立实现，不复制大段原文。",
+    "url": "https://ghgprotocol.org/scope-2-guidance",
+    "accessed_at": "2026-08-20"
+  },
+  {
+    "name": "演示计量、合同和绿证数据",
+    "publisher": "本项目",
+    "kind": "确定性仿真",
+    "access": "由固定三角函数与公开参数生成，无随机抽样，同一输入可得到完全一致的结果。",
+    "license_note": "不代表任何真实企业、场址、租户或绿证账户。",
+    "url": "urn:simulation:module7",
+    "accessed_at": "2026-08-20"
+  }
+]

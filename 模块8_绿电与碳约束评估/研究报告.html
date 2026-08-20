@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>模块8 绿电与碳约束评估研究报告</title>
+  <style>
+    :root{--ink:#183b35;--muted:#60766f;--line:#d8e5e1;--green:#119b70;--paper:#fff;--bg:#eef4f2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#243b36;font:14px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}.cover{background:linear-gradient(145deg,#0c302b,#146a58);color:#fff;padding:70px max(7vw,30px)}.cover h1{font-size:36px;line-height:1.25;margin:0 0 14px}.cover p{max-width:850px;color:#c9e7df}.cover .meta{margin-top:36px;font-size:12px;color:#99d4c5}main{max-width:1100px;margin:25px auto;background:var(--paper);padding:42px 55px;box-shadow:0 10px 35px #1c493e18}h2{color:var(--ink);border-bottom:2px solid var(--green);padding-bottom:8px;margin-top:42px}h3{color:#245a50;margin-top:28px}h4{margin-bottom:5px}p{margin:8px 0 12px}a{color:#087c61}code{background:#edf4f2;padding:2px 5px;border-radius:4px}.lead{font-size:16px;color:#355b52}.callout{border-left:4px solid var(--green);background:#edf8f4;padding:15px 18px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{border:1px solid var(--line);border-radius:10px;padding:14px}.card b{display:block;color:var(--ink);margin-bottom:5px}table{border-collapse:collapse;width:100%;font-size:12px;margin:14px 0 20px}th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}th{background:#eaf6f2;color:#1a594b}tr:nth-child(even) td{background:#fafcfb}.formula{font:13px/1.8 Consolas,monospace;background:#102e2a;color:#d8f6ed;padding:12px 15px;border-radius:8px;overflow:auto}.figure{margin:20px 0 30px;border:1px solid var(--line);padding:10px;background:#fff}.figure img{display:block;width:100%;height:auto}.figure figcaption{text-align:center;color:var(--muted);font-size:11px;margin-top:7px}.small{font-size:11px;color:var(--muted)}ol,ul{padding-left:22px}.refs li{margin:5px 0}.print-note{position:fixed;right:20px;bottom:20px;background:#173f37;color:#fff;padding:9px 13px;border-radius:7px;font-size:11px}@page{size:A4;margin:15mm}@media(max-width:760px){main{margin:0;padding:24px 16px}.grid{grid-template-columns:1fr}.cover h1{font-size:28px}}@media print{body{background:#fff;font-size:10.5pt}.cover{padding:28mm 18mm;min-height:240mm;break-after:page}.cover h1{font-size:28pt}main{max-width:none;margin:0;padding:0;box-shadow:none}h2{break-before:page}h2:first-of-type{break-before:auto}table,.card,.figure{break-inside:avoid}.print-note{display:none}a{color:#1f4d43;text-decoration:none}.figure img{max-height:185mm;object-fit:contain}}
+  </style>
+</head>
+<body>
+<header class="cover">
+  <h1>模块8<br>绿电与碳约束评估</h1>
+  <p>功能、输入输出、数据类型、开放数据获取、仿真方法、优化原理、计算图表、结果分析与结论</p>
+  <div class="meta">Deep Research &amp; Web Demo 实现报告<br>版本 1.0 · 2026-08-20<br>三套独立本地演示：上海数据中心 / 工业园区 / 欧洲开放数据</div>
+</header>
+<main>
+  <h2>1. 执行摘要</h2>
+  <p class="lead">模块8是前瞻评估层：组合风光/负荷场景、合同与绿证余额、Scope 2核算基线、电价、储能和负荷柔性，输出可行候选方案、目标缺口、风险和审批建议。它不覆盖历史证书事件或冻结核算结果。</p>
+  <div class="callout"><b>实现结论：</b>三套 Demo 均完成96点 HiGHS 调度、七情景、NSGA-II 五目标 Pareto、95% CVaR、位置法/市场法双轨排放、24/7 CFE代理、敏感性、目标版本、审批状态机、执行评价和CSV/JSON导出。默认求解状态均为 <code>OPTIMAL</code>，推荐解硬约束违反量均为0。</div>
+
+  <h2>2. 原 HTML 功能与工程落地</h2>
+  <table><thead><tr><th>原需求能力</th><th>实现内容</th><th>主要输出</th></tr></thead><tbody>
+    <tr><td>目标与边界</td><td>主体、期间、绿电/碳/成本/CFE目标；SQLite追加版本</td><td>目标版本、预算余量、目标缺口</td></tr>
+    <tr><td>情景评估</td><td>BASE/P05/P50/P95/PRICE_SPIKE/CLOUD/OUTAGE，概率和为1</td><td>各情景负荷、风光、成本、求解状态</td></tr>
+    <tr><td>约束调度</td><td>15分钟电力平衡、BESS SOC、充放电、负荷迁移守恒</td><td>96点网购电、储能、SOC、移峰轨迹</td></tr>
+    <tr><td>方案比较</td><td>成本、市场法排放、绿电、CFE、CVaR五目标</td><td>Pareto前沿与平衡推荐解</td></tr>
+    <tr><td>闭环治理</td><td>DRAFT→REVIEW→APPROVED/REJECTED→EXECUTED</td><td>建议、事件流水、执行后评价</td></tr>
+    <tr><td>审计复现</td><td>模型版本、输入/数据SHA-256、运行快照、导出</td><td>JSON/CSV、数据字典、来源清单</td></tr>
+  </tbody></table>
+
+  <h2>3. 输入、输出与数据类型</h2>
+  <p>原 HTML 的48项字段全部进入数据字典，工程扩展3项以分离双轨排放和数据分类。运行时还保留 UTC/本地时间、质量码、来源系统和单位。</p>
+  <table><thead><tr><th>分组</th><th>字段与类型</th></tr></thead><tbody>
+    <tr><td>目标1–10</td><td><code>target_policy_id</code> string；<code>target_policy_version</code> int；<code>target_subject_id</code> string；起止日期 date；<code>green_target_ratio_pct</code> float；时间口径 enum；碳/成本/CFE目标 float</td></tr>
+    <tr><td>情景11–20</td><td>情景ID string、类型 enum、概率 float；负荷/光伏/风电电量 float；购电价/排放因子/证书价 float；证书与合同余额 float</td></tr>
+    <tr><td>设备21–25</td><td>SOC、充放电功率上限、负荷上/下移上限，均为 float</td></tr>
+    <tr><td>决策26–30</td><td>购电量、绿电合同、绿证、储能功率、负荷迁移，均为 float</td></tr>
+    <tr><td>候选解31–37</td><td>总成本、排放、绿电比例、CFE、CVaR、违反量 float；Pareto层 int</td></tr>
+    <tr><td>监控38–47</td><td>绿电缺口、碳/成本余量、烧结率、EAC float；建议/运行/模型/哈希 string；审批状态 enum</td></tr>
+    <tr><td>风电48</td><td><code>forecast_wind_energy_kwh</code> float</td></tr>
+    <tr><td>工程扩展</td><td><code>solution_emission_location_tco2e</code> float；<code>solution_emission_market_tco2e</code> float；<code>data_classification</code> enum</td></tr>
+  </tbody></table>
+
+  <h2>4. 数据来源与获取</h2>
+  <div class="grid">
+    <div class="card"><b>OPSD</b>Time series 2020-10-06，DOI 10.25832/time_series/2020-10-06。取DE-LU 2020-06-15的96个15分钟负荷/太阳能/风电点，小时日前价前填充为4个点。</div>
+    <div class="card"><b>SimBench</b>官方 ODbL 包 <code>1-complete_data-mixed-all-2-sw</code>。取 <code>mv_comm_pload</code>、<code>PV4</code>、<code>WP5</code>、<code>mv_comm</code> 首日96点。</div>
+    <div class="card"><b>因子与规则</b>中国0.5737/0.5306 kgCO2/kWh，德国0.378 kgCO2/kWh；一张绿证对应1000 kWh；中国绿证基准5.84元/张。</div>
+  </div>
+  <h3>4.1 场景中的开放/派生/模拟边界</h3>
+  <table><thead><tr><th>场景</th><th>开放数据</th><th>派生</th><th>模拟</th></tr></thead><tbody>
+    <tr><td>上海数据中心</td><td>OPSD公开曲线</td><td>负荷按均值归一；风光按峰值归一后缩放至7.8/2.8/0.9 MW</td><td>分时电价、BESS、柔性、合同、预算</td></tr>
+    <tr><td>工业园区</td><td>SimBench负荷/风光/储能曲线</td><td>列选择、首日截取、缩放至12.5/4.5/2.2 MW</td><td>价格、资产、合同、预算</td></tr>
+    <tr><td>欧洲开放数据</td><td>OPSD原始负荷/风光/价格</td><td>MW→kW、EUR/MWh→EUR/kWh、小时价前填充</td><td>柔性/资产上界、合同与预算</td></tr>
+  </tbody></table>
+  <p class="small">可复现下载：<code>scripts/fetch_open_data.ps1</code>；逐场景清单：<code>backend/data/source_manifest.json</code>；每次运行重算数据SHA-256。</p>
+
+  <h2>5. 仿真和优化原理</h2>
+  <h3>5.1 曲线派生</h3>
+  <div class="formula">L(t) = raw_load(t) / mean(raw_load) × load_scale<br>PV(t) = raw_pv(t) / max(raw_pv) × pv_scale<br>W(t) = raw_wind(t) / max(raw_wind) × wind_scale</div>
+  <h3>5.2 物理调度</h3>
+  <div class="formula">Pgrid + Ppv + Pwind + Pdischarge − Pcharge = Pload + Pshift_up − Pshift_down<br>E(t+1) = E(t) + η·Pcharge·Δt − Pdischarge·Δt/η<br>Δt=0.25h, η=0.94, 10%≤SOC≤90%, E(0)=E(96), Σshift_up·Δt=Σshift_down·Δt</div>
+  <p>目标最小化购电成本和演示性电池吞吐成本，由 SciPy <code>linprog(method="highs")</code> 调用 HiGHS。</p>
+  <h3>5.3 多目标与指标</h3>
+  <ul>
+    <li>NSGA-II：最小成本、市场法排放、95% CVaR；最大绿电比例和24/7 CFE。随机种子42、种群48、26代。</li>
+    <li>位置法：购网电MWh × 电网因子kg/kWh，数值直接得到tCO2e。</li>
+    <li>市场法演示：扣除合格合同和证书属性后的购网电 × 剩余组合因子。</li>
+    <li>绿电比例：现场可再生 + 合同 + 证书属性，不超过负荷。</li>
+    <li>CVaR：七情景成本中95% VaR及以上尾部均值；仅作接口演示。</li>
+    <li>CFE：逐时现场匹配、合同质量折扣和储能支持的代理分数；不代替正式Scope 2核算。</li>
+  </ul>
+
+  <h2>6. 结果与分析</h2>
+  <table><thead><tr><th>指标</th><th>上海</th><th>工业园区</th><th>欧洲开放数据</th></tr></thead><tbody>
+    <tr><td>负荷 MWh</td><td>5,616.00</td><td>9,000.00</td><td>1,252,967.55</td></tr>
+    <tr><td>购网电 MWh</td><td>4,620.66</td><td>7,800.32</td><td>968,602.72</td></tr>
+    <tr><td>位置法 tCO2e</td><td>2,611.392</td><td>4,077.752</td><td>360,676.468</td></tr>
+    <tr><td>市场法 tCO2e</td><td>933.959</td><td>1,367.892</td><td>1,921.834</td></tr>
+    <tr><td>绿电比例</td><td>70.62%</td><td>70.84%</td><td>98.44%</td></tr>
+    <tr><td>24/7 CFE代理</td><td>35.00%</td><td>32.30%</td><td>52.65%</td></tr>
+    <tr><td>推荐成本</td><td>¥3,884,237.99</td><td>¥6,530,929.98</td><td>€43,640,586.47</td></tr>
+    <tr><td>95% CVaR</td><td>¥5,563,547.38</td><td>¥9,369,700.47</td><td>€58,852,853.41</td></tr>
+    <tr><td>硬约束违反</td><td>0</td><td>0</td><td>0</td></tr>
+  </tbody></table>
+  <h3>6.1 上海数据中心</h3><p>70%月度目标刚好覆盖，市场法碳预算余1266.041 tCO2e，成本预算余291.58万元；CFE仅35%，尚未达到60%的自愿目标。成本对电价和负荷最敏感，低—高区间分别约139.83和108.76万元。</p>
+  <figure class="figure"><img src="figures/shanghai_datacenter_dispatch.png"><figcaption>上海：15分钟调度</figcaption></figure>
+  <figure class="figure"><img src="figures/shanghai_datacenter_pareto.png"><figcaption>上海：成本—市场法排放 Pareto</figcaption></figure>
+  <figure class="figure"><img src="figures/shanghai_datacenter_sensitivity.png"><figcaption>上海：成本敏感性</figcaption></figure>
+  <h3>6.2 工业园区</h3><p>绿电比例70.84%，市场法预算余2232.108 tCO2e，成本预算余426.91万元；CFE为32.30%，提示应联动高耗能工序、储能和需量窗口，而不是只增加月度绿证。</p>
+  <figure class="figure"><img src="figures/industrial_park_dispatch.png"><figcaption>园区：15分钟调度</figcaption></figure>
+  <figure class="figure"><img src="figures/industrial_park_pareto.png"><figcaption>园区：Pareto前沿</figcaption></figure>
+  <figure class="figure"><img src="figures/industrial_park_sensitivity.png"><figcaption>园区：成本敏感性</figcaption></figure>
+  <h3>6.3 欧洲开放数据</h3><p>保留DE-LU系统原尺度，不宜与单体园区比较。市场法1921.834 tCO2e与位置法360,676.468 tCO2e差异巨大，说明合同属性不能改变所在地物理平均排放，双轨披露不可省略；98.44%绿电比例也不等同于52.65%的逐时CFE。</p>
+  <figure class="figure"><img src="figures/europe_open_data_dispatch.png"><figcaption>欧洲：原尺度开放数据调度</figcaption></figure>
+  <figure class="figure"><img src="figures/europe_open_data_pareto.png"><figcaption>欧洲：Pareto前沿</figcaption></figure>
+  <figure class="figure"><img src="figures/europe_open_data_sensitivity.png"><figcaption>欧洲：成本敏感性</figcaption></figure>
+
+  <h2>7. 可复现、测试与运行</h2>
+  <table><thead><tr><th>Demo</th><th>API</th><th>Web</th></tr></thead><tbody><tr><td>上海</td><td>8008</td><td>5180</td></tr><tr><td>工业园区</td><td>8018</td><td>5190</td></tr><tr><td>欧洲</td><td>8028</td><td>5200</td></tr></tbody></table>
+  <p>双击每个目录的 <code>start_demo.cmd</code>。每套系统有独立前后端和SQLite。默认结果位于 <code>results/</code>，生成脚本为 <code>scripts/generate_artifacts.py</code>。</p>
+  <div class="callout">验证：三个后端各 <b>4 passed</b>；覆盖字段、能量/SOC/移峰守恒、七情景、Pareto可行性、双轨Scope 2、版本和事件不可变性。三个前端均完成Vite生产构建，npm审计0个已知漏洞。</div>
+
+  <h2>8. 局限与结论</h2>
+  <ol><li>中国场景的设施、价格和合同为仿真参数，不可直接用于采购或披露。</li><li>正式市场法需验证合同工具质量、唯一声明、地域/时间边界和适用剩余组合。</li><li>CFE是代理，生产环境需接入逐小时、同区域、唯一权益的数据。</li><li>七情景CVaR需用更大样本、相关性和历史回测升级。</li><li>生产化还需RBAC、审批签名、备份、并发控制和不可篡改审计。</li></ol>
+  <p><b>结论：</b>模块8的全部核心能力已经形成可演示闭环。开放数据足以验证接口和算法，缺失企业数据可用明确标识的仿真参数补足；HiGHS保证逐时物理可行，NSGA-II展示成本—排放—绿电—CFE—风险权衡。生产化的首要工作是接入真实计量、证书/合同生命周期、适用因子和身份审批体系，而非简单增加算法复杂度。</p>
+
+  <h2>参考资料</h2>
+  <ol class="refs">
+    <li><a href="../绿电与碳.html">原始模块说明</a></li>
+    <li><a href="https://data.open-power-system-data.org/time_series/2020-10-06/">OPSD Time series 2020-10-06</a>；DOI 10.25832/time_series/2020-10-06</li>
+    <li><a href="https://simbench.de/en/download/datasets/">SimBench datasets</a></li>
+    <li><a href="https://highs.dev/">HiGHS</a>；<a href="https://pymoo.org/algorithms/moo/nsga2.html">pymoo NSGA-II</a></li>
+    <li><a href="https://ghgprotocol.org/scope-2-guidance">GHG Protocol Scope 2 Guidance</a></li>
+    <li><a href="https://cloud.google.com/sustainability/region-carbon">Google 24/7 Carbon-Free Energy</a></li>
+    <li><a href="https://www.mee.gov.cn/xxgk2018/xxgk/xxgk01/202512/t20251231_1139517.html">生态环境部电力排放因子材料</a></li>
+    <li><a href="https://www.nea.gov.cn/20260107/9a905f263a8b4aa4a06e1a96855cc8eb/c.html">国家能源局绿证管理实施细则</a>；<a href="https://www.nea.gov.cn/20260602/a7e494c0ee274b839b9febc63b74d861/c.html">2026年4月交易数据</a></li>
+    <li><a href="https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/23_2024_cc_strommix_11_2024.pdf">German Environment Agency factor report</a></li>
+  </ol>
+</main>
+<div class="print-note">浏览器中按 Ctrl+P 可打印为PDF</div>
+</body></html>

@@ -1,0 +1,35 @@
+﻿field,value
+scenario,europe_open_data
+solver_status,OPTIMAL
+solver,SciPy linprog / HiGHS
+model_version,module8-highs-nsga2-v1.0.0
+total_load_mwh,1252967.55
+total_grid_mwh,968602.72
+location_emission_tco2e,360676.468
+market_emission_tco2e,1921.834
+green_ratio_pct,98.44
+cfe_247_pct,52.65
+forecast_end_of_period_cost,43640586.47
+budget_burn_rate_pct,18.98
+cost_budget_remaining,46359413.53
+carbon_budget_remaining_tco2e,258078.166
+green_target_gap_pct,-53.44
+target_miss_probability_pct,0
+latest_intervention_date,2026-09-10
+selected_solution_id,SOL-025
+hard_constraint_violation,0.0
+solution_id,SOL-025
+decision_green_contract_mwh,479801.34
+decision_certificate_purchase_mwh,469285
+storage_dispatch_factor,0.993
+load_shift_factor,0.996
+solution_total_cost,43640586.47
+solution_emission_location_tco2e,360676.468
+solution_emission_market_tco2e,1921.834
+solution_emission_tco2e,1921.834
+solution_green_ratio_pct,98.44
+solution_cfe_247_score_pct,52.65
+solution_cvar,58852853.41
+constraint_violation_total,0.0
+pareto_rank,1
+optimizer,"pymoo NSGA-II (seed=42, pop=48, gen=26)"
